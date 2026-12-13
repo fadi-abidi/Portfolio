@@ -180,6 +180,31 @@
         </div>
       </article>
 
+      <article class="card" data-cat="plc" id="sim-02">
+        <div class="gallery">
+          <div class="slides">
+            <figure><img src="assets/img/fg7-run3.jpg" alt="Run 3 in Open Industry Project: at half speed the timer fires the pusher too early, a good box is scrapped and a bad box ships" loading="lazy"></figure>
+            <figure><img src="assets/img/fg7-results.jpg" alt="Results of the four runs: counts pass at 1.0 and 0.5 m/s, time passes at 1.0 m/s and fails at 0.5 m/s with a push error of -1008 mm" loading="lazy"></figure>
+            <figure><img src="assets/img/fg7-line.jpg" alt="The simulated sorting line in Open Industry Project: infeed with four boxes, main belt, diverter with a stack light and reject lane" loading="lazy"></figure>
+            <figure><img src="assets/img/fg7-twincat.jpg" alt="The real TwinCAT 3 global variables online at the end of run 3: 2 missed, 2 lost and the part balance still TRUE" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="body">
+          <p class="meta"><span>SIM-02</span><span>PLC and simulation &middot; 2026</span></p>
+          <h3>Conveyor tracking: counts vs time on a simulated line</h3>
+          <p>A reject diverter driven by a real Beckhoff TwinCAT 3 PLC and simulated in 3D in Open Industry Project over a live ADS link. Four runs at two belt speeds show why tracking should follow the belt, not the clock.</p>
+          <p class="tags"><i>Beckhoff TwinCAT 3</i><i>Structured Text</i><i>ADS</i><i>Open Industry Project</i><i>Virtual commissioning</i><i>Encoder tracking</i></p>
+          <details><summary>View details</summary>
+            <p>The PLC latches the encoder at the infeed eye and fires the pusher after 2.0 m of real belt travel, with the actuator lead turned into distance at the measured speed. A timer version fires 1.92 s after the eye instead. At 1.0 m/s both pass. At 0.5 m/s the timer fires 1.0 m early, scraps the good boxes and ships the bad ones, while counts stay within 15 mm without retuning. A queue, an exit eye and a part balance let the PLC detect the failure and turn the stack light red instead of failing silently.</p>
+          </details>
+          <div class="links-row">
+            <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7537516683029118978/" target="_blank" rel="noopener">Watch the video <span aria-hidden="true">&#8599;</span></a>
+            <a class="go" href="https://www.linkedin.com/pulse/track-counts-time-conveyor-diverter-twincat-3-open-industry-abidi-8j5le" target="_blank" rel="noopener">Read the build guide <span aria-hidden="true">&#8599;</span></a>
+            <a class="go" href="https://github.com/fadi-abidi/track-counts-not-time" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </article>
+
       <article class="card" data-cat="plc design" id="plc-02">
         <div class="gallery">
           <div class="slides">
@@ -193,7 +218,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>PLC-02</span><span>PLC and design &middot; 2020</span></p>
+          <p class="meta"><span>PLC-03</span><span>PLC and design &middot; 2020</span></p>
           <h3>Weighing, labeling and packing line: PLC and HMI design</h3>
           <p>Final-year engineering project with a teammate at a poultry plant. The line ran on hard-wired logic and a failing controller whose spare boards were no longer sold, so we redesigned its control around a Siemens S7-1200 PLC with a new HMI.</p>
           <p class="tags"><i>Siemens S7-1200</i><i>TIA Portal</i><i>GRAFCET</i><i>Ladder</i><i>HMI</i><i>SolidWorks</i></p>
@@ -217,7 +242,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>MEC-03</span><span>Machine design &middot; 2019</span></p>
+          <p class="meta"><span>MEC-04</span><span>Machine design &middot; 2019</span></p>
           <h3>Mobile hydraulic car lift</h3>
           <p>Internship at New Formation: a mobile lift for car body and restoration work, designed to raise a 2,700 kg vehicle to 1,025 mm.</p>
           <p class="tags"><i>SolidWorks</i><i>Drawing package</i><i>Hydraulic sizing</i><i>Strength of materials</i></p>
@@ -239,7 +264,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>PRC-04</span><span>Robotics and process &middot; 2022 to 2024</span></p>
+          <p class="meta"><span>PRC-05</span><span>Robotics and process &middot; 2022 to 2024</span></p>
           <h3>Coating robot programming and press-fit</h3>
           <p>At Marquardt Tunisia I ran the conformal coating and press-fit processes for automotive electronic boards.</p>
           <p class="tags"><i>Nordson Asymtek coating robot</i><i>Coating programs</i><i>UV inspection</i><i>Flow calibration</i><i>Press-fit</i></p>
@@ -257,7 +282,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>PLC-05</span><span>PLC &middot; 2025</span></p>
+          <p class="meta"><span>PLC-06</span><span>PLC &middot; 2025</span></p>
           <h3>Sky conveyor extension</h3>
           <p>An elevated conveyor with a lift at each end, added to a running solar module line.</p>
           <p class="mini-label">Finished and running</p>
@@ -276,7 +301,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>SW-06</span><span>Python &middot; 2026</span></p>
+          <p class="meta"><span>SW-07</span><span>Python &middot; 2026</span></p>
           <h3>PyLabRobot first steps</h3>
           <p>My first lab automation protocols in Python: a simulated Hamilton STARlet liquid handler that picks up tips and moves liquid between the wells of a 96-well plate.</p>
           <p class="tags"><i>Python</i><i>PyLabRobot</i><i>Simulation</i><i>Lab automation</i></p>
@@ -299,7 +324,7 @@
           </div>
         </div>
         <div class="body">
-          <p class="meta"><span>MNT-07</span><span>Maintenance &middot; 2017</span></p>
+          <p class="meta"><span>MNT-08</span><span>Maintenance &middot; 2017</span></p>
           <h3>Preventive maintenance plan for automated machines</h3>
           <p>Final-year project at ISET Jendouba in the maintenance department of SO.TU.LIN in El Kef, a wet wipes manufacturer preparing for ISO 9001 certification.</p>
           <p class="tags"><i>FMECA</i><i>Pareto analysis</i><i>Servo drives</i><i>Pneumatics</i><i>Preventive maintenance</i></p>
@@ -506,7 +531,7 @@
     <div class="skills">
       <div class="skill"><h4>Robotics</h4><p>ABB (RobotStudio), Estun, Epson SCARA, KUKA KR 210, vision-guided pick and place, robot to PLC handshakes</p></div>
       <div class="skill"><h4>Machine vision</h4><p>Cognex VisionPro, Keyence, Hikrobot MVS, camera calibration, inspection routines, robot guidance</p></div>
-      <div class="skill"><h4>PLC and control</h4><p>Beckhoff TwinCAT 3, Siemens TIA Portal (S7-1200, S7-1500), Structured Text, Ladder, SFC and GRAFCET, object-oriented PLC programming</p></div>
+      <div class="skill"><h4>PLC and control</h4><p>Beckhoff TwinCAT 3, Siemens TIA Portal (S7-1200, S7-1500), Structured Text, Ladder, SFC and GRAFCET, object-oriented PLC programming, virtual commissioning with Open Industry Project over ADS</p></div>
       <div class="skill"><h4>Machine design</h4><p>SolidWorks, drawing packages, motor and hydraulic sizing, EPLAN, schematic reading, Proteus ISIS, Arduino</p></div>
       <div class="skill"><h4>Networks and drives</h4><p>EtherCAT, PROFINET, EtherNet/IP, Modbus TCP, Wireshark, Yaskawa and Inovance servo drives</p></div>
       <div class="skill"><h4>HMI and safety</h4><p>TwinCAT HMI, WinCC, InTouch, IX Developer, EasyBuilder Pro, Beckhoff TwinSAFE, safety interlocks</p></div>
