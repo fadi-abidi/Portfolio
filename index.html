@@ -184,6 +184,8 @@
         <div class="gallery">
           <div class="slides">
             <figure><img src="assets/img/fg7-run3.jpg" alt="Run 3 in Open Industry Project: at half speed the timer fires the pusher too early, a good box is scrapped and a bad box ships" loading="lazy"></figure>
+            <figure><img src="assets/img/fg8-browser.jpg" alt="The project running in the FirstScan browser playground: escaped rejects for both lines on the scope and all 12 unit tests passed" loading="lazy"></figure>
+            <figure><img src="assets/img/fg8-bug.jpg" alt="The bug the unit tests found: with all 10 queue slots taken, the 11th part was not tracked, not counted and raised no alarm" loading="lazy"></figure>
             <figure><img src="assets/img/fg7-results.jpg" alt="Results of the four runs: counts pass at 1.0 and 0.5 m/s, time passes at 1.0 m/s and fails at 0.5 m/s with a push error of -1008 mm" loading="lazy"></figure>
             <figure><img src="assets/img/fg7-line.jpg" alt="The simulated sorting line in Open Industry Project: infeed with four boxes, main belt, diverter with a stack light and reject lane" loading="lazy"></figure>
             <figure><img src="assets/img/fg7-twincat.jpg" alt="The real TwinCAT 3 global variables online at the end of run 3: 2 missed, 2 lost and the part balance still TRUE" loading="lazy"></figure>
@@ -191,14 +193,16 @@
         </div>
         <div class="body">
           <p class="meta"><span>SIM-02</span><span>PLC and simulation &middot; 2026</span></p>
-          <h3>Conveyor tracking: counts vs time on a simulated line</h3>
-          <p>A reject diverter driven by a real Beckhoff TwinCAT 3 PLC and simulated in 3D in Open Industry Project over a live ADS link. Four runs at two belt speeds show why tracking should follow the belt, not the clock.</p>
-          <p class="tags"><i>Beckhoff TwinCAT 3</i><i>Structured Text</i><i>ADS</i><i>Open Industry Project</i><i>Virtual commissioning</i><i>Encoder tracking</i></p>
+          <h3>Conveyor tracking: counts vs time, simulated in 3D and unit tested</h3>
+          <p>A reject diverter driven by a real Beckhoff TwinCAT 3 PLC and simulated in 3D in Open Industry Project over a live ADS link. Four runs at two belt speeds show why tracking should follow the belt, not the clock. The same logic now runs in the browser with 12 unit tests that run on every push.</p>
+          <p class="tags"><i>Beckhoff TwinCAT 3</i><i>Structured Text</i><i>ADS</i><i>Open Industry Project</i><i>Virtual commissioning</i><i>Encoder tracking</i><i>Unit testing</i><i>FirstScan</i><i>GitHub Actions</i></p>
           <details><summary>View details</summary>
             <p>The PLC latches the encoder at the infeed eye and fires the pusher after 2.0 m of real belt travel, with the actuator lead turned into distance at the measured speed. A timer version fires 1.92 s after the eye instead. At 1.0 m/s both pass. At 0.5 m/s the timer fires 1.0 m early, scraps the good boxes and ships the bad ones, while counts stay within 15 mm without retuning. A queue, an exit eye and a part balance let the PLC detect the failure and turn the stack light red instead of failing silently.</p>
+            <p>I then moved the tracking logic into a function block and wrote 12 unit tests in TcUnit style. Time is stepped inside the tests, so a minute of line time runs in about a second. One test feeds an 11th part into a queue of 10 slots: the old code dropped it with no counter and no alarm. The 3D scene could never show it, because only about 4 boxes are on the belt at once. A full queue is now counted and turns the red lamp on. A plant model in Structured Text runs two lines side by side with the same boxes and speed changes: tracking in counts makes no mistake, tracking in time lets 16 rejects escape in 3.5 minutes. GitHub Actions runs the tests on every push.</p>
           </details>
           <div class="links-row">
-            <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7537516683029118978/" target="_blank" rel="noopener">Watch the video <span aria-hidden="true">&#8599;</span></a>
+            <a class="go" href="https://fadi-abidi.github.io/Portfolio/track-counts/" target="_blank" rel="noopener">Run it in your browser <span aria-hidden="true">&#8599;</span></a>
+            <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7537516683029118978/" target="_blank" rel="noopener">Watch the 3D video <span aria-hidden="true">&#8599;</span></a>
             <a class="go" href="https://www.linkedin.com/pulse/track-counts-time-conveyor-diverter-twincat-3-open-industry-abidi-8j5le" target="_blank" rel="noopener">Read the build guide <span aria-hidden="true">&#8599;</span></a>
             <a class="go" href="https://github.com/fadi-abidi/track-counts-not-time" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">&#8599;</span></a>
           </div>
